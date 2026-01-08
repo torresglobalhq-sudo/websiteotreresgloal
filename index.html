@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="es" class="bg-[#00040D] text-white">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TORRES GLOBAL | MARKETING INMOBILIARIO</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.cdnfonts.com/css/neue-montreal" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"PP Neue Montreal"', 'sans-serif'],
+              logo: ['"PP Neue Montreal"', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                deep: '#00040D',
+                blue: '#0040FF',
+                azure: '#00A3FF'
+              }
+            }
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * { cursor: none !important; }
+      body {
+        background: #00040D;
+        color: #ffffff;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        font-family: "PP Neue Montreal", sans-serif;
+      }
+      
+      /* Base Gradient */
+      .bg-base {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at 50% -20%, #001A4D 0%, #00040D 80%);
+        z-index: -2;
+      }
+
+      /* Mouse Spotlight Effect */
+      #spotlight {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        background: radial-gradient(
+          600px circle at var(--x, 50%) var(--y, 50%),
+          rgba(0, 64, 255, 0.12),
+          transparent 80%
+        );
+        transition: background 0.1s ease-out;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .glass-hover:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-4px);
+      }
+
+      .custom-cursor {
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: #00A3FF;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transition: transform 0.08s ease-out;
+        box-shadow: 0 0 20px #00A3FF;
+      }
+      
+      .custom-cursor-ring {
+        position: fixed;
+        width: 30px;
+        height: 30px;
+        border: 1px solid rgba(0, 163, 255, 0.4);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+      }
+
+      .bento-item {
+        @apply glass rounded-[2.5rem] p-10 transition-all duration-700;
+      }
+
+      .logo-style {
+        text-transform: uppercase;
+        letter-spacing: -0.06em;
+        font-weight: 900;
+      }
+
+      ::-webkit-scrollbar {
+        width: 3px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #00040D;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #0040FF;
+      }
+      
+      .reveal-base {
+        opacity: 0;
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-active {
+        opacity: 1;
+      }
+      .reveal-up { transform: translateY(40px); }
+      .reveal-active.reveal-up { transform: translateY(0); }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="bg-base"></div>
+    <div id="spotlight"></div>
+    <div id="cursor" class="custom-cursor hidden md:block"></div>
+    <div id="cursor-ring" class="custom-cursor-ring hidden md:block"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+      const cursor = document.getElementById('cursor');
+      const ring = document.getElementById('cursor-ring');
+      const spotlight = document.getElementById('spotlight');
+
+      document.addEventListener('mousemove', (e) => {
+        const x = e.clientX;
+        const y = e.clientY;
+        
+        // Update Cursor Positions
+        cursor.style.transform = `translate(${x - 3}px, ${y - 3}px)`;
+        ring.style.transform = `translate(${x - 15}px, ${y - 15}px)`;
+        
+        // Update Spotlight Position using CSS Variables
+        spotlight.style.setProperty('--x', x + 'px');
+        spotlight.style.setProperty('--y', y + 'px');
+      });
+      
+      document.addEventListener('mousedown', () => {
+        ring.style.transform += ' scale(0.6)';
+        ring.style.borderColor = '#00A3FF';
+      });
+      document.addEventListener('mouseup', () => {
+        ring.style.transform = ring.style.transform.replace(' scale(0.6)', ' scale(1)');
+        ring.style.borderColor = 'rgba(0, 163, 255, 0.4)';
+      });
+
+      // Hover effects for interactive elements
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.closest('.glass-hover')) {
+          ring.style.transform += ' scale(1.5)';
+          ring.style.backgroundColor = 'rgba(0, 163, 255, 0.05)';
+        }
+      });
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.closest('.glass-hover')) {
+          ring.style.transform = ring.style.transform.replace(' scale(1.5)', '');
+          ring.style.backgroundColor = 'transparent';
+        }
+      });
+    </script>
+</body>
+</html>
